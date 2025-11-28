@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="./styleindex.css" />
+</head>
+
+<body>
+    <div id="app">
+        <div id="content">
+            <div class="step active" id="step1">
+                
+                <p class="instruction-text">Enter your birthday to unlock your surprise!</p>
+                
+                <div class="birthday-input-container">
+                    <div class="input-group">
+                        <input type="number" 
+                               id="month" 
+                               placeholder="MM" 
+                               min="1" 
+                               max="12" 
+                               maxlength="2"
+                               class="birthday-input" />
+                        <span class="separator">/</span>
+                        <input type="number" 
+                               id="day" 
+                               placeholder="DD" 
+                               min="1" 
+                               max="31" 
+                               maxlength="2"
+                               class="birthday-input" />
+                        <span class="separator">/</span>
+                        <input type="number" 
+                               id="year" 
+                               placeholder="YYYY" 
+                               min="1900" 
+                               max="2025" 
+                               maxlength="4"
+                               class="birthday-input year-input" />
+                    </div>
+                    
+                    <button id="unlockBtn" class="btn">
+                        Proceed
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Made for Aycee
+    </div>
+
+    <script src="indexscript.js"></script>
+</body>
+
+</html>

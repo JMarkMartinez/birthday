@@ -1,0 +1,246 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    height: 100vh;
+    background: linear-gradient(135deg, #f95c5c, #ffbaba);
+}
+
+body.fade-out {
+    opacity: 0;
+    transition: opacity 0.6s;
+}
+
+#app {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.step {
+    width: 100%;
+    max-width: 600px;
+    padding: 50px 40px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.emoji {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.heart-beat {
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25%, 75% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(1);
+    }
+}
+
+.text-gradient {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #ec4899, #f43f5e, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.instruction-text {
+    font-size: 1.3rem;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.birthday-input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+.birthday-input {
+    width: 70px;
+    padding: 15px 10px;
+    font-size: 1.3rem;
+    text-align: center;
+    border: 3px solid #ff6b6b;
+    border-radius: 12px;
+    outline: none;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    color: #333;
+}
+
+.birthday-input.year-input {
+    width: 100px;
+}
+
+.birthday-input:focus {
+    border-color: #f43f5e;
+    box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.1);
+    transform: scale(1.05);
+}
+
+.birthday-input::placeholder {
+    color: #ccc;
+    font-weight: normal;
+}
+
+/* Remove number input spinners */
+.birthday-input::-webkit-outer-spin-button,
+.birthday-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.birthday-input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.separator {
+    font-size: 2rem;
+    color: #ff6b6b;
+    font-weight: bold;
+}
+
+.btn {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+    color: white;
+    border: none;
+    padding: 18px 40px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(255, 107, 107, 0.5);
+    background: linear-gradient(45deg, #ff8e8e, #ffb3b3);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(255, 107, 107, 0.4);
+}
+
+.footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: rgba(248, 249, 250, 0.9);
+    color: #fb6f92;
+    text-align: center;
+    padding: 12px 0;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.heart {
+    animation: blink 1.5s ease-in-out infinite;
+    width: 16px;
+    height: 16px;
+    margin: 0 5px;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .step {
+        padding: 40px 30px;
+        max-width: 90%;
+    }
+
+    .text-gradient {
+        font-size: 2.2rem;
+    }
+
+    .instruction-text {
+        font-size: 1.1rem;
+    }
+
+    .birthday-input {
+        width: 60px;
+        padding: 12px 8px;
+        font-size: 1.1rem;
+    }
+
+    .birthday-input.year-input {
+        width: 90px;
+    }
+
+    .separator {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        padding: 15px 35px;
+        font-size: 1.1rem;
+    }
+}
